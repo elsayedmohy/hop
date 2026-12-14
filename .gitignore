@@ -1,0 +1,22 @@
+# .NET
+**/bin/
+**/obj/
+**/appsettings**
+**/.idea/
+**/.openidea/
+**/TestResults/
+
+# Environment secrets
+.env
+**/.env
+
+# IDE
+.vs/
+.idea/
+.openidea/
+
+
+# Node
+node_modules/
+dist/
+.angular/
