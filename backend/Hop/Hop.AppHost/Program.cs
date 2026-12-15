@@ -1,22 +1,34 @@
 var builder = DistributedApplication.CreateBuilder(args);
 
-var postgres = builder.AddConnectionString("postgres");
-var redis = builder.AddConnectionString("redis");
-var rabbitmq = builder.AddConnectionString("rabbitmq");
+var cache = builder.AddRedis("cache")
+    .WithLifetime(ContainerLifetime.Persistent);
 
-var api = builder.AddDotnetProject(
+var db = builder.AddPostgres("postgres")
+    .WithLifetime(ContainerLifetime.Persistent)
+    .AddDatabase("hopdb");
+
+var rabbitmq = builder.AddRabbitMQ("rabbitmq");
+
+builder.AddDotnetProject(
     "api",
-    "../Hop.Api/Hop.Api.csproj"
-);
+    "../Hop.Api/Hop.Api.csproj" )
+    .WithReference(db)
+    .WithReference(cache)
+    .WaitFor(db);
 
-var redirect = builder.AddDotnetProject(
+builder.AddDotnetProject(
     "redirect",
-    "../Hop.Redirect/Hop.Redirect.csproj"
-);
+    "../Hop.Redirect/Hop.Redirect.csproj" )
+    .WithReference(cache)
+    .WaitFor(cache);
 
-var analyticsWorker = builder.AddDotnetProject(
-    "analytics-worker",
-    "../Hop.AnalyticsWorker/Hop.AnalyticsWorker.csproj"
-);
+builder.AddDotnetProject(
+        "analytics-worker",
+        "../Hop.AnalyticsWorker/Hop.AnalyticsWorker.csproj")
+    .WithReference(db)
+    .WithReference(rabbitmq)
+    .WaitFor(db)
+    .WaitFor(rabbitmq);
+
 
 builder.Build().Run();
