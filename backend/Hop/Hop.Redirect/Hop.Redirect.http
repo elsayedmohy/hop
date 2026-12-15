@@ -1,6 +1,0 @@
-@Hop.Redirect_HostAddress = http://localhost:5063
-
-GET {{Hop.Redirect_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###

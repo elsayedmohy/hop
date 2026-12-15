@@ -1,6 +1,0 @@
-@Hop.AnalyticsWorker_HostAddress = http://localhost:5169
-
-GET {{Hop.AnalyticsWorker_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###
