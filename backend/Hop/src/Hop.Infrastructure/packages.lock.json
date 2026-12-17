@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0": {
+      "hop.application": {
+        "type": "Project",
+        "dependencies": {
+          "Hop.Domain": "[1.0.0, )"
+        }
+      },
+      "hop.domain": {
+        "type": "Project"
+      }
+    }
+  }
+}

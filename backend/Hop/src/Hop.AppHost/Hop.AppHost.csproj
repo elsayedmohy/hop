@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UserSecretsId>84bbab8e-f2b2-42d5-8b09-a02c955cd29c</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.AppHost" Version="17.0.2" />
+    <PackageReference Include="Aspire.Hosting.Dotnet" Version="17.0.2" />
+    <PackageReference Include="Aspire.Hosting.PostgreSQL" Version="17.0.1" />
+
+    <PackageReference Include="Aspire.Hosting.RabbitMQ" Version="17.0.1" />
+
+    <PackageReference Include="Aspire.Hosting.Redis" Version="17.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Hop.Api\Hop.Api.csproj" />
+    <ProjectReference Include="..\Hop.Redirect\Hop.Redirect.csproj" />
+    <ProjectReference Include="..\Hop.AnalyticsWorker\Hop.AnalyticsWorker.csproj" />
+  </ItemGroup>
+
+</Project>

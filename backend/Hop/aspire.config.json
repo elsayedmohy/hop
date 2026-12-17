@@ -1,6 +1,0 @@
-{
-  "appHost": {
-    "language": "csharp",
-    "path": "Hop.AppHost/Hop.AppHost.csproj"
-  }
-}

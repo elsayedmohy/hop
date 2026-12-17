@@ -1,6 +1,0 @@
-@Hop.Domain_HostAddress = http://localhost:5062
-
-GET {{Hop.Domain_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###

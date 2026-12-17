@@ -1,6 +1,0 @@
-using Hop.ServiceDefaults;
-
-var builder = Host.CreateApplicationBuilder(args);
-builder.AddServiceDefaults();
-var app = builder.Build();
-app.Run();
