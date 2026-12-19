@@ -25,6 +25,9 @@ public static class LinkErrors
     public static readonly Error AliasRequiresOwner =
         Error.Validation("Link.AliasRequiresOwner", "Only signed-in users can choose a custom alias.");
 
+    public static readonly Error AliasTaken =
+        Error.Conflict("Link.AliasTaken", "This alias is already in use.");
+
     public static readonly Error Expired =
         Error.Gone("Link.Expired", "This link has expired.");
 }

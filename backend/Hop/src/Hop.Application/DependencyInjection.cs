@@ -1,7 +1,9 @@
 using FluentValidation;
 using Hop.Application.Common.Behaviors;
+using Hop.Application.Common.Options;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace Hop.Application;
 
@@ -24,7 +26,9 @@ public static class DependencyInjection
         services.AddValidatorsFromAssembly(assembly, includeInternalTypes: true);
 
         services.Configure<PerformanceOptions>(configuration.GetSection(PerformanceOptions.SectionName));
+        services.Configure<ShortLinkOptions>(configuration.GetSection(ShortLinkOptions.SectionName));
 
+        services.TryAddSingleton(TimeProvider.System);
         return services;
     }
 }
