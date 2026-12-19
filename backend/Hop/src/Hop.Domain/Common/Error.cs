@@ -10,7 +10,7 @@ public enum ErrorType
     Gone = 5         // 410 (expired link)
 }
 
-public sealed record Error(string Code, string Message, ErrorType Type = ErrorType.Failure)
+public  record Error(string Code, string Message, ErrorType Type = ErrorType.Failure)
 {
     public static readonly Error None = new(string.Empty, string.Empty);
 
