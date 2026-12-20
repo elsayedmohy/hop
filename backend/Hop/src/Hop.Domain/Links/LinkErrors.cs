@@ -28,6 +28,12 @@ public static class LinkErrors
     public static readonly Error AliasTaken =
         Error.Conflict("Link.AliasTaken", "This alias is already in use.");
 
+    public static readonly Error NotFound =
+        Error.NotFound("Link.NotFound", "Link not found.");
+
+    public static readonly Error SignInRequired =
+        Error.Unauthorized("Link.SignInRequired", "Sign in to manage your links.");
+
     public static readonly Error Expired =
         Error.Gone("Link.Expired", "This link has expired.");
 }

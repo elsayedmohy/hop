@@ -11,3 +11,6 @@ public sealed record LinkExpiryChanged(LinkId LinkId, ShortCode Code, DateTimeOf
 public sealed record LinkDisabled(LinkId LinkId, ShortCode Code) : DomainEvent;
 
 public sealed record LinkEnabled(LinkId LinkId, ShortCode Code) : DomainEvent;
+
+public sealed record LinkDeleted(LinkId LinkId, ShortCode Code) : DomainEvent;
+

@@ -8,6 +8,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace Hop.Application.Tests.Links.CreateLink;
 
+/// <summary>Runs CreateLink through the real MediatR pipeline, behaviors included.</summary>
 public class CreateLinkPipelineTests
 {
     private static readonly DateTimeOffset Now = new(2026, 12, 20, 12, 0, 0, TimeSpan.Zero);

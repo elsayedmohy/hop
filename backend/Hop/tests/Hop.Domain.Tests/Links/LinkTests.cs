@@ -218,3 +218,18 @@ public class LinkTests
         Assert.False(link.IsOwnedBy(Users.UserId.New()));
     }
 }
+
+public class LinkDeleteTests
+{
+    [Fact]
+    public void Delete_deactivates_and_raises_LinkDeleted()
+    {
+        var link = Hop.Domain.Tests.TestData.NewLink();
+
+        link.Delete(Hop.Domain.Tests.TestData.Now);
+
+        Assert.False(link.IsActive);
+        var e = Assert.IsType<LinkDeleted>(Assert.Single(link.DomainEvents));
+        Assert.Equal(link.Code, e.Code);
+    }
+}

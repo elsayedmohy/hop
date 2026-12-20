@@ -13,9 +13,6 @@
 
   <ItemGroup>
     <Folder Include="Common\Behaviors\" />
-    <Folder Include="Features\Links\Commands\DeleteLink\" />
-    <Folder Include="Features\Links\Commands\UpdateLink\" />
-    <Folder Include="Features\Links\Queries\GetLinkById\" />
   </ItemGroup>
 
   <PropertyGroup>

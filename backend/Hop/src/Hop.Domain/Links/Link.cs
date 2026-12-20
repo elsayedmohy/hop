@@ -90,4 +90,10 @@ public sealed class Link : AggregateRoot<LinkId>
         IsActive = true;
         Raise(new LinkEnabled(Id, Code) { OccurredAt = now });
     }
+    
+    public void Delete(DateTimeOffset now)
+    {
+        IsActive = false;
+        Raise(new LinkDeleted(Id, Code) { OccurredAt = now });
+    }
 }
