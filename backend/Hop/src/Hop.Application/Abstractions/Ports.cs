@@ -52,3 +52,11 @@ public interface ILinkQueries
         UserId owner,
         CancellationToken cancellationToken = default);
 }
+
+public interface ILinkResolver
+{
+    ValueTask<ResolvedLink?> ResolveAsync(
+        ShortCode code,
+        CancellationToken cancellationToken = default
+        );
+}
