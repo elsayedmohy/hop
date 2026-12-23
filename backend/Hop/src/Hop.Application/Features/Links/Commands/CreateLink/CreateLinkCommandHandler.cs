@@ -59,7 +59,14 @@ public class CreateLinkCommandHandler(
 
         var link = created.Value;
         await links.AddAsync(link, cancellationToken);
-        await unitOfWork.SaveChangesAsync(cancellationToken);
+        try
+        {
+            await unitOfWork.SaveChangesAsync(cancellationToken);
+        }
+        catch (DuplicateShortCodeException) when (isCustomAlias)
+        {
+            return LinkErrors.AliasTaken;
+        }
 
         return new CreateLinkResponse(
             link.Id.Value,
