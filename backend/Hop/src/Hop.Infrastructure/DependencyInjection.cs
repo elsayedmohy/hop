@@ -1,5 +1,6 @@
 using Hop.Application.Abstractions;
 using Hop.Infrastructure.Persistence;
+using Hop.Infrastructure.Persistence.Links;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
@@ -15,7 +16,9 @@ public static class DependencyInjection
         builder.AddSqlServerDbContext<HopDbContext>(DatabaseName);
 
         builder.Services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<HopDbContext>());
-
+        builder.Services.AddScoped<ILinkRepository, LinkRepository>();
+        builder.Services.AddScoped<ILinkQueries, LinkQueries>();
+        builder.Services.AddScoped<ILinkResolver, DbLinkResolver>();
         return builder;
     }
 }
