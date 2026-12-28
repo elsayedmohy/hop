@@ -1,6 +1,13 @@
-@Hop.Api_HostAddress = http://localhost:5209
+@host = http://localhost:5209
+@user = 0193d5a0-0000-7000-8000-000000000001
 
-GET {{Hop.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+### Create
+POST {{host}}/api/links
+Content-Type: application/json
+X-Dev-User: {{user}}
 
-###
+{ "longUrl": "https://example.com/page", "customAlias": "my-alias" }
+
+### List
+GET {{host}}/api/links?page=1&pageSize=20
+X-Dev-User: {{user}}
