@@ -1,4 +1,6 @@
 using FluentValidation;
+using Hop.Application.Abstractions;
+using Hop.Application.Common;
 using Hop.Application.Common.Behaviors;
 using Hop.Application.Common.Options;
 using Microsoft.Extensions.Configuration;
@@ -29,6 +31,7 @@ public static class DependencyInjection
         services.Configure<ShortLinkOptions>(configuration.GetSection(ShortLinkOptions.SectionName));
 
         services.TryAddSingleton(TimeProvider.System);
+        services.TryAddScoped<ICurrentUser, AnonymousCurrentUser>();
         return services;
     }
 }

@@ -3,6 +3,7 @@ using Hop.Api.Auth;
 using Hop.Api.Links;
 using Hop.Application;
 using Hop.Application.Abstractions;
+using Hop.Application.Common.Options;
 using Hop.Infrastructure;
 using Hop.Infrastructure.Persistence;
 using Hop.ServiceDefaults;
@@ -23,7 +24,7 @@ builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();
 builder.Services.ConfigureHttpJsonOptions(o =>
     o.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
-
+builder.Services.AddOptions<ShortLinkOptions>().ValidateOnStart();
 var app = builder.Build();
 
 app.UseExceptionHandler(new ExceptionHandlerOptions
