@@ -111,4 +111,24 @@ public class LongUrlTests
 
         Assert.Equal(original, LongUrl.FromTrusted(original.Value));
     }
+    
+    [Fact]
+    public void Arabic_host_and_path_are_stored_as_ascii()
+    {
+        var url = LongUrl.Create("https://موقع.السعودية:8443/خبر?q=سلام").Value;
+
+        Assert.True(System.Text.Ascii.IsValid(url.Value));
+        Assert.True(url.Value.StartsWith("https://xn--"));
+        Assert.True(url.Value.Contains(":8443/"));
+        Assert.Equal(url, LongUrl.FromTrusted(url.Value));
+    }
+
+    [Fact]
+    public void Url_that_is_too_long_once_escaped_is_rejected()
+    {
+        // 1,020 characters as typed, but each Arabic letter becomes 6 when escaped.
+        var value = "https://example.com/" + new string('م', 1000);
+
+        Assert.Equal(LinkErrors.UrlTooLong, LongUrl.Create(value).Error);
+    }
 }

@@ -1,3 +1,4 @@
+using System.Text;
 using Hop.Domain.Common;
 
 namespace Hop.Domain.Links;
@@ -36,7 +37,14 @@ public sealed record LongUrl
         if (string.IsNullOrEmpty(uri.Host) || !string.IsNullOrEmpty(uri.UserInfo))
             return LinkErrors.UrlInvalid;
 
-        return new LongUrl(uri.AbsoluteUri, uri.IdnHost.ToLowerInvariant());
+        var normalized = Ascii.IsValid(uri.Host)
+            ? uri.AbsoluteUri
+            : new UriBuilder(uri) { Host = uri.IdnHost }.Uri.AbsoluteUri;
+
+        if (normalized.Length > MaxLength)
+            return LinkErrors.UrlTooLong;
+
+        return new LongUrl(normalized, uri.IdnHost.ToLowerInvariant());
     }
 
     public static LongUrl FromTrusted(string value) =>
