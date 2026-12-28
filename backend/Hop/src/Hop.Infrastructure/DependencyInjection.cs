@@ -1,4 +1,5 @@
 using Hop.Application.Abstractions;
+using Hop.Infrastructure.Ids;
 using Hop.Infrastructure.Persistence;
 using Hop.Infrastructure.Persistence.Links;
 using Microsoft.Extensions.DependencyInjection;
@@ -19,6 +20,8 @@ public static class DependencyInjection
         builder.Services.AddScoped<ILinkRepository, LinkRepository>();
         builder.Services.AddScoped<ILinkQueries, LinkQueries>();
         builder.Services.AddScoped<ILinkResolver, DbLinkResolver>();
+        builder.Services.AddSingleton<ILinkIdGenerator, RandomLinkIdGenerator>();
+        builder.Services.AddSingleton<IShortCodeGenerator, Base62ShortCodeGenerator>();
         return builder;
     }
 }

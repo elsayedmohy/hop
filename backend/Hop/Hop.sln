@@ -24,6 +24,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hop.Domain.Tests", "tests\H
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hop.Application.Tests", "tests\Hop.Application.Tests\Hop.Application.Tests.csproj", "{E93F41A1-0164-4A26-8D43-15C069BA5288}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hop.IntegrationTests", "tests\Hop.IntegrationTests\Hop.IntegrationTests.csproj", "{CDE9B1F7-BD69-4053-B6C3-760F16751AF1}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -154,6 +156,18 @@ Global
 		{E93F41A1-0164-4A26-8D43-15C069BA5288}.Release|x64.Build.0 = Release|Any CPU
 		{E93F41A1-0164-4A26-8D43-15C069BA5288}.Release|x86.ActiveCfg = Release|Any CPU
 		{E93F41A1-0164-4A26-8D43-15C069BA5288}.Release|x86.Build.0 = Release|Any CPU
+		{CDE9B1F7-BD69-4053-B6C3-760F16751AF1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CDE9B1F7-BD69-4053-B6C3-760F16751AF1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CDE9B1F7-BD69-4053-B6C3-760F16751AF1}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{CDE9B1F7-BD69-4053-B6C3-760F16751AF1}.Debug|x64.Build.0 = Debug|Any CPU
+		{CDE9B1F7-BD69-4053-B6C3-760F16751AF1}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{CDE9B1F7-BD69-4053-B6C3-760F16751AF1}.Debug|x86.Build.0 = Debug|Any CPU
+		{CDE9B1F7-BD69-4053-B6C3-760F16751AF1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CDE9B1F7-BD69-4053-B6C3-760F16751AF1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CDE9B1F7-BD69-4053-B6C3-760F16751AF1}.Release|x64.ActiveCfg = Release|Any CPU
+		{CDE9B1F7-BD69-4053-B6C3-760F16751AF1}.Release|x64.Build.0 = Release|Any CPU
+		{CDE9B1F7-BD69-4053-B6C3-760F16751AF1}.Release|x86.ActiveCfg = Release|Any CPU
+		{CDE9B1F7-BD69-4053-B6C3-760F16751AF1}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -169,5 +183,6 @@ Global
 		{BFB04054-D2A3-4B3C-B40B-884325B7DA48} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{D4C5303A-C4D7-4EB7-98D8-61C442D91EA7} = {089638E2-D337-473E-8846-8ACFD278EE20}
 		{E93F41A1-0164-4A26-8D43-15C069BA5288} = {089638E2-D337-473E-8846-8ACFD278EE20}
+		{CDE9B1F7-BD69-4053-B6C3-760F16751AF1} = {089638E2-D337-473E-8846-8ACFD278EE20}
 	EndGlobalSection
 EndGlobal

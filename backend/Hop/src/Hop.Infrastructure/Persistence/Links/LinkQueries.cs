@@ -18,11 +18,11 @@ internal sealed class LinkQueries(HopDbContext db) : ILinkQueries
         var pattern = search is null ? null : $"%{EscapeLike(search)}%";
         var skip = (page - 1) * pageSize;
 
-        var total = await db.Database.SqlQuery<int>($$"""
+        var total = await db.Database.SqlQuery<int>($"""
                                                       SELECT COUNT(*) AS [VALUE]
                                                       FROM Links
-                                                      WHERE OwnerId = {{ownerId}}
-                                                      AND ({{pattern}} IS NULL
+                                                      WHERE OwnerId = {ownerId}
+                                                      AND ({pattern} IS NULL
                                                         OR ShortCode COLLATE Latin1_General_100_CI_AS LIKE {pattern}
                                                         OR LongUrl   COLLATE Latin1_General_100_CI_AS LIKE {pattern})
                                                       """).SingleAsync(cancellationToken);
